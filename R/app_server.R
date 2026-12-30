@@ -1,4 +1,11 @@
-# app_server.R v28
+# app_server.R v29
+#
+# v29: Tab 12, "Document" (12_document.R). documentServer("document", ...)
+# is passed creation_dir() - the data_package_creation folder of the
+# package named on Tab 1 - and last_package_dir(), so a fresh Generate
+# refreshes the tab. The new start-screen option start_document opens the
+# tab. Like Tabs 10 and 11 it runs after Generate and is not part of
+# all_errors(). It saves nothing to the session file.
 #
 # v28: custom units (04_fields.R v28). fields$data()$custom_units is passed
 # to build_generation_script() (Preview script) and run_generation(); the
@@ -429,6 +436,7 @@ TAB3_NAV_VALUE <- "3. Data tables"
 TAB1_NAV_VALUE  <- "1. High-level info"
 TAB10_NAV_VALUE <- "10. Congruence checks"
 TAB11_NAV_VALUE <- "11. Upload and Publish"
+TAB12_NAV_VALUE <- "12. Document"
 
 #' bReezEML server logic
 #' @param input,output,session standard Shiny server arguments
@@ -538,6 +546,17 @@ app_server <- function(input, output, session) {
     package_dir_reactive = shiny::reactive(last_package_dir()),
     doi_state_reactive = shiny::reactive(doi_state()),
     package_title_reactive = shiny::reactive(high_level$data()$package_title)
+  )
+
+  # Document tab (Tab 12) - publishes the data_package_creation folder
+  # (generation script and .txt files, not the .xml or .csv files) to a
+  # new DataStore Script reference. The folder defaults to the package
+  # named on Tab 1; last_package_dir() changing (a fresh Generate) makes
+  # the tab re-read it.
+  documentServer(
+    "document",
+    creation_dir_reactive = creation_dir,
+    generated_reactive = shiny::reactive(last_package_dir())
   )
 
   # Collect every tab's validation errors in one place so "Generate" has a
@@ -942,6 +961,11 @@ app_server <- function(input, output, session) {
   # f) upload and publish a data package -> Upload and Publish tab
   shiny::observeEvent(input$start_upload, {
     go_to_tab(TAB11_NAV_VALUE)
+  })
+
+  # g) publish data package documentation -> Document tab
+  shiny::observeEvent(input$start_document, {
+    go_to_tab(TAB12_NAV_VALUE)
   })
 
   # Back to the start screen (from the sidebar and from each upload screen).
