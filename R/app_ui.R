@@ -1,4 +1,9 @@
-# app_ui.R v15
+# app_ui.R v16
+#
+# v16: added Tab 12 "Document" (documentUI("document")) after Upload and
+# Publish. It publishes the data_package_creation folder (generation
+# script and .txt files) to a DataStore Script reference. See
+# 12_document.R and app_server.R v29.
 #
 # v15: comments only, on the sidebar's initial state. open = "closed"
 # below is the START SCREEN's default, which is where the app opens.
@@ -636,6 +641,12 @@ app_ui <- function() {
           bslib::nav_panel(
             "11. Upload and Publish",
             uploadPublishUI("upload_publish")
+          ),
+
+          ## ---- Tab 12: Document ----
+          bslib::nav_panel(
+            "12. Document",
+            documentUI("document")
           )
         )
       ) # end "workflow" screen

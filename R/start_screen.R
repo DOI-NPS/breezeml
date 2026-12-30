@@ -1,4 +1,10 @@
-# start_screen.R v11
+# start_screen.R v12
+#
+# v12: a seventh option, "DOCUMENT", under PUBLISH. It opens Tab 12
+# (12_document.R), which publishes the data_package_creation folder - the
+# generation script and its .txt files - to a DataStore Script reference.
+# Input id start_document; app_server.R v29 handles it. The tone is
+# "slate" so the colours keep alternating down the list.
 #
 # v11: the About control is now identical on every screen - same pill
 # button, same place at the lower left (breezeml.css, no longer scoped
@@ -140,6 +146,7 @@
 #                          metadata, creating a new DOI/reference
 #   start_review        e) review or check a data package   -> Tab 10
 #   start_upload        f) upload and publish               -> Tab 11
+#   start_document      g) publish package documentation    -> Tab 12
 #
 # The file boxes (load_session, import_eml) are created by the server with
 # renderUI so each visit to a screen starts with an empty box: the uiOutput
@@ -262,6 +269,11 @@ start_screen_panel <- function() {
           "start_upload", "cloud-arrow-up",
           "PUBLISH", "Publish a data package to DataStore.",
           tone = "forest"
+        ),
+        start_option_button(
+          "start_document", "file-lines",
+          "DOCUMENT", "Publish data package documentation.",
+          tone = "slate"
         )
       )
     )
